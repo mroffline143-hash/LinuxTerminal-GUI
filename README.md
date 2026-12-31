@@ -9,7 +9,6 @@ Based on [ReTerminal](https://github.com/RohitKushvaha01/ReTerminal) by Rohit Ku
 ## Download
 Get the APK from the [Releases](../../releases/latest) page. It is a debug build, signed with a public test key.
 
-It uses the same package ID as ReTerminal (`com.rk.terminal`), so the two cannot be installed side by side.
 
 ## Features
 - Terminal with multiple sessions and virtual keys
