@@ -1,64 +1,43 @@
-# ReTerminal
-**ReTerminal** is a sleek, Material 3-inspired terminal emulator designed as a modern alternative to the legacy [Jackpal Terminal](https://github.com/jackpal/Android-Terminal-Emulator). Built on [Termux's](https://github.com/termux/termux-app) robust TerminalView
+# Linux Terminal
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-     alt="Get it on F-Droid"
-     height="80">](https://f-droid.org/packages/com.rk.terminal/)
+An Android terminal app that runs **Kali Linux (NetHunter minimal rootfs)** without root, using proot, with a built-in X11 screen and a lite XFCE desktop.
 
-Or download the latest APK from the [Releases Section](https://github.com/RohitKushvaha01/ReTerminal/releases/latest).
+Based on [ReTerminal](https://github.com/RohitKushvaha01/ReTerminal) by Rohit Kushvaha.
 
-# Features
-- [x] Basic Terminal
-- [x] Virtual Keys
-- [x] Multiple Sessions
+> Experimental project. Without GPU acceleration and under proot, the desktop can be slow.
 
-# Screenshots
-<div>
-  <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/01.png" width="32%" />
-  <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/02.jpg" width="32%" />
-  <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/03.jpg" width="32%" />
-</div>
+## Download
+Get the APK from the [Releases](../../releases/latest) page. It is a debug build, signed with a public test key.
 
-## Community
-> [!TIP]
-Join the reTerminal community to stay updated and engage with other users:
-- [Telegram](https://t.me/reTerminal)
+It uses the same package ID as ReTerminal (`com.rk.terminal`), so the two cannot be installed side by side.
 
+## Features
+- Terminal with multiple sessions and virtual keys
+- Kali Linux userland, no root needed
+- GUI button starts XFCE on the built-in X11 screen (first run downloads packages)
+- **Back** returns to the terminal, **GUI** returns to the desktop
 
-# FAQ
+## Logs
+Inside Kali: `/tmp/xfce.log` and `/tmp/x11.log`.
 
-### **Q: Why do I get a "Permission Denied" error when trying to execute a binary or script?**
-**A:** This happens because ReTerminal runs on the latest Android API, which enforces **W^X restrictions**. Since files in `$PREFIX` or regular storage directories can't be executed directly, you need to use one of the following workarounds:
+## Build
+Push to GitHub and the `Build APK` workflow builds the APK (artifact `LinuxTerminal`).
 
----
+## License
+The ReTerminal code is under the MIT License (see `LICENSE`). The built APK includes Termux:X11, which is GPL-3.0, so the APK as a whole is distributed under **GPL-3.0** (see `COPYING`).
 
-### **Option 1: Use the Dynamic Linker (for Binaries)**
-If you're trying to run a binary (not a script), you can use the dynamic linker to execute it:
+## Thanks and sources used
+| Project | Used for | License |
+|---|---|---|
+| [ReTerminal](https://github.com/RohitKushvaha01/ReTerminal) by **Rohit Kushvaha** and contributors | Base app: UI, sessions, virtual keys, rootfs setup | MIT |
+| [Termux](https://github.com/termux/termux-app) | TerminalView and terminal emulator libraries | see project |
+| [Termux:X11](https://github.com/termux/termux-x11) v1.03.06 | X11 server and display screen, patched by `.github/patch-x11.py` | GPL-3.0 |
+| [Termux proot](https://github.com/termux/proot) | Running Linux without root (bundled by the build when available) | GPL-2.0 |
+| [talloc](https://talloc.samba.org/) | Library needed by proot | LGPL-3.0 |
+| [libandroid-shmem](https://github.com/termux/libandroid-shmem) | Shared memory support for proot | BSD-3-Clause |
+| [Karbon-PackagesX](https://github.com/Xed-Editor/Karbon-PackagesX) | Fallback proot and talloc binaries | see project |
+| [termux-play-store packages](https://github.com/termux-play-store/termux-packages) | proot loader (fallback builds) | see project |
+| [Kali NetHunter](https://www.kali.org/get-kali/#kali-mobile) | Minimal rootfs, downloaded on first run | various |
+| [XFCE](https://www.xfce.org/) | Desktop environment, installed inside Kali | GPL / LGPL |
 
-```bash
-$LINKER /absolute/path/to/binary
-```
-
-✅ **Note:** This method won't work for **statically linked binaries** (binaries without external dependencies).
-
----
-
-### **Option 2: Use `sh` for Scripts**
-If you're trying to execute a shell script, simply use `sh` to run it:
-
-```bash
-sh /path/to/script
-```
-
-This bypasses the need for execute permissions since the script is interpreted by the shell.
-
----
-
-### **Option 3: Use Shizuku for Full Shell Access (Recommended)**
-If you have **Shizuku** installed, you can gain shell access to `/data/local/tmp`, which has executable permissions. This is the easiest way to run binaries without restrictions.
-
-
-## Found this app useful? :heart:
-Support it by giving a star :star: <br>
-Also, **__[follow](https://github.com/Rohitkushvaha01)__** me for my next creations!
-
+This project is not affiliated with or endorsed by any of the projects above.
